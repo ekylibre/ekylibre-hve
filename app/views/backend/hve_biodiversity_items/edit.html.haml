@@ -1,1 +1,5 @@
-= render 'form'
+= ekylibre_form_for @hve_biodiversity_item, namespace: :none, url: backend_hve_audit_biodiversity_item_path(@audit, @hve_biodiversity_item), method: :patch, as: :hve_biodiversity_item do |f|
+  - f.add(:submit, :update.tl, data: { disable_with: :please_wait.tl }, class: 'primary')
+  = f.fields
+  - f.add(:link, :cancel.tl, biodiversity_backend_hve_audit_path(@audit), class: 'btn')
+  = f.actions

@@ -8,7 +8,7 @@ module EkylibreHve
       app.config.i18n.load_path += Dir[EkylibreHve::Engine.root.join('config', 'locales', '**', '*.yml')]
     end
 
-    initializer :ekylibre_hve_extend_navigation do |_app|
+    initializer :ekylibre_hve_extend_navigation, after: :idea_extend_navigation do |_app|
       EkylibreHve::ExtNavigation.add_navigation_xml_to_existing_tree
     end
 

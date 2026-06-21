@@ -1,4 +1,18 @@
 fra:
+  actions:
+    backend/hve_audits:
+      index: "Audits HVE"
+      new: "Nouvel audit HVE"
+      edit: "Modifier l'audit HVE"
+      show: "Audit HVE"
+      destroy: "Supprimer l'audit HVE"
+      biodiversity: "Saisie biodiversité"
+      recompute_biodiversity: "Recalculer le score biodiversité"
+      clone_from_previous: "Cloner depuis audit précédent"
+    backend/hve_biodiversity_items:
+      new: "Nouvel élément IAE"
+      edit: "Modifier l'élément IAE"
+      destroy: "Supprimer l'élément IAE"
   activerecord:
     models:
       hve_audit:

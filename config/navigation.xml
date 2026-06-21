@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <navigation>
-  <part name="hve" icon="leaf" after-part="production">
+  <part name="idea">
     <group name="hve_certification">
       <item name="hve_audits">
         <page to="backend/hve_audits#index"/>
@@ -10,6 +10,14 @@
         <page to="backend/hve_audits#create"/>
         <page to="backend/hve_audits#destroy"/>
         <page to="backend/hve_audits#list"/>
+        <page to="backend/hve_audits#biodiversity"/>
+        <page to="backend/hve_audits#recompute_biodiversity"/>
+        <page to="backend/hve_audits#clone_from_previous"/>
+        <page to="backend/hve_biodiversity_items#new"/>
+        <page to="backend/hve_biodiversity_items#create"/>
+        <page to="backend/hve_biodiversity_items#edit"/>
+        <page to="backend/hve_biodiversity_items#update"/>
+        <page to="backend/hve_biodiversity_items#destroy"/>
       </item>
     </group>
   </part>

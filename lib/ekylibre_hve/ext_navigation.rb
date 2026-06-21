@@ -3,7 +3,7 @@ module EkylibreHve
     NAVIGATION_FILE = 'navigation.xml'.freeze
 
     def self.add_navigation_xml_to_existing_tree
-      new.build_new_tree
+      new.merge_into_existing_tree
     end
 
     def initialize
@@ -11,32 +11,32 @@ module EkylibreHve
                        .load_file(navigation_file_path,
                                   :navigation,
                                   %i[part group item])
-      @xml_children = parse_xml_children
     end
 
-    def build_new_tree
-      @plugin_tree.children.each do |child|
-        Ekylibre::Navigation.tree.insert_part_after(child, after_part_for(child))
+    def merge_into_existing_tree
+      @plugin_tree.children.each do |part|
+        navigation_part = Ekylibre::Navigation.tree.get(part.name)
+        next unless navigation_part
+        part.children.each do |group|
+          navigation_group = navigation_part.get(group.name) || begin
+            navigation_part.add_child(group)
+            navigation_part.children.last
+          end
+          group.children.each do |item|
+            navigation_item = navigation_group.get(item.name)
+            unless navigation_item
+              navigation_group.add_child(item)
+              navigation_item = navigation_group.children.last
+            end
+            item.pages.each { |page| navigation_item.add_page(page) }
+          end
+        end
       end
+      Ekylibre::Navigation.tree.rebuild_index!
       Ekylibre::Navigation.tree
     end
 
     private
-
-      def parse_xml_children
-        navigation_xml.xpath('//part').map do |part|
-          { after_part: part.attribute('after-part').value, node: part }
-        end
-      end
-
-      def after_part_for(child)
-        selected = @xml_children.find { |c| c[:node].attribute('name').value == child.name.to_s }
-        selected[:after_part]
-      end
-
-      def navigation_xml
-        Nokogiri::XML(File.read(navigation_file_path)) { |c| c.strict.nonet.noblanks }
-      end
 
       def navigation_file_path
         EkylibreHve::Engine.root.join('config', NAVIGATION_FILE)
