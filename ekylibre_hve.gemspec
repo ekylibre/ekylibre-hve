@@ -17,7 +17,10 @@ Gem::Specification.new do |s|
 
   s.required_ruby_version = '>= 2.6.0'
 
-  s.add_dependency 'rails', '~> 5.2'
+  # Borne relâchée pour la montée (lot B.2 du plan v6 d'Ekylibre).
+  # Couplage mesuré avant : une seule référence à ActiveRecord, et c'est
+  # `Base.transaction` — API publique, stable d'un palier à l'autre.
+  s.add_dependency 'rails', '>= 5.2', '< 9'
 
   s.add_development_dependency 'rubocop'
   s.add_development_dependency 'rubocop-rails'
