@@ -15,9 +15,9 @@ Gem::Specification.new do |s|
   s.require_path = ['lib']
   s.test_files   = Dir['test/**/*']
 
-  s.required_ruby_version = '>= 2.6.0'
+  s.required_ruby_version = '>= 3.2'
 
-  s.add_dependency 'rails', '~> 5.2'
+  s.add_dependency 'rails', '>= 7.2'
 
   s.add_development_dependency 'rubocop'
   s.add_development_dependency 'rubocop-rails'

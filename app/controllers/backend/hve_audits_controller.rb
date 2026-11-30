@@ -14,12 +14,12 @@ module Backend
       t.column :campaign, url: true
       t.column :referentiel_version
       t.column :filiere
-      t.column :status, label_method: 'status.tl'
+      t.column :status, label_method: ->(audit) { audit.status.tl }
       t.column :score_biodiversity
       t.column :score_phytosanitary
       t.column :score_fertilisation
       t.column :score_irrigation
-      t.column :verdict, label_method: 'verdict ? verdict.tl : "-"'
+      t.column :verdict, label_method: ->(audit) { audit.verdict ? audit.verdict.tl : '-' }
     end
 
     def show
