@@ -12,10 +12,10 @@
 .row
   - ::HveAudit::THEMES.each do |theme|
     .col-md-3
-      .panel.panel-default
-        .panel-heading
+      .card.mb-3
+        .card-header
           %h4= "hve.themes.#{theme}".tl(default: theme.humanize)
-        .panel-body
+        .card-body
           - score = @hve_audit.send("score_#{theme}")
           - max   = EkylibreHve::MAX_POINTS[theme.to_sym]
           - threshold_ok = score.present? && score >= EkylibreHve::CERTIFICATION_THRESHOLD
@@ -33,14 +33,14 @@
             %p
               = link_to :edit_or_view.tl(default: 'Saisir / Voir'),
                         biodiversity_backend_hve_audit_path(@hve_audit),
-                        class: 'btn btn-xs btn-default'
+                        class: 'btn btn-sm btn-secondary'
 
 .row
   .col-md-12
-    .panel.panel-default
-      .panel-heading
+    .card.mb-3
+      .card-header
         %h4= :verdict.tl(default: 'Verdict')
-      .panel-body
+      .card-body
         - case @hve_audit.verdict
         - when 'compliant'
           .alert.alert-success= :verdict_compliant.tl(default: 'Audit conforme au référentiel.')

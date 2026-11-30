@@ -4,7 +4,7 @@
             method: :post, class: 'btn btn-primary'
   = link_to :clone_from_previous.tl(default: 'Cloner depuis audit précédent'),
             clone_from_previous_backend_hve_audit_path(@hve_audit),
-            method: :post, class: 'btn btn-default',
+            method: :post, class: 'btn btn-secondary',
             data: { confirm: :clone_confirm.tl(default: 'Cloner l\'inventaire IAE de l\'audit précédent ?') }
   = link_to :back_to_audit.tl(default: 'Retour à l\'audit'),
             backend_hve_audit_path(@hve_audit), class: 'btn btn-link'
@@ -50,7 +50,7 @@
                           method: :delete, data: { confirm: :are_you_sure.tl }
     %p
       = link_to :add_iae.tl(default: 'Ajouter un élément IAE'),
-                new_backend_hve_audit_biodiversity_item_path(@hve_audit), class: 'btn btn-default'
+                new_backend_hve_audit_biodiversity_item_path(@hve_audit), class: 'btn btn-secondary'
 
 %h2= :biodiversity_items_overview.tl(default: 'Items biodiversité')
 %table.table.table-bordered.table-condensed
