@@ -18,7 +18,7 @@
         .card-body
           - score = @hve_audit.send("score_#{theme}")
           - max   = EkylibreHve::MAX_POINTS[theme.to_sym]
-          - threshold_ok = score.present? && score >= EkylibreHve::CERTIFICATION_THRESHOLD
+          - threshold_ok = score.present? && score >= @hve_audit.threshold
           %p.h3
             = score.present? ? score.to_f.round(1) : '—'
             %small= " / #{max}"
@@ -26,9 +26,9 @@
             - if score.nil?
               %span.label.label-default= :pending_calculation.tl(default: 'À calculer')
             - elsif threshold_ok
-              %span.label.label-success= :threshold_met.tl(default: "Seuil ≥ #{EkylibreHve::CERTIFICATION_THRESHOLD}")
+              %span.label.label-success= :threshold_met.tl(default: "Seuil ≥ #{@hve_audit.threshold}")
             - else
-              %span.label.label-warning= :below_threshold.tl(default: "< #{EkylibreHve::CERTIFICATION_THRESHOLD}")
+              %span.label.label-warning= :below_threshold.tl(default: "< #{@hve_audit.threshold}")
           - if theme == 'biodiversity'
             %p
               = link_to :edit_or_view.tl(default: 'Saisir / Voir'),
